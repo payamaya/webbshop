@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap');
+
+/* ANPASSA VARIABLER (Ska hämtas från Figma-designen) */
+:root {
+  /* Färger BRAND */
+  --bg-primary: rgb(15, 17, 21);
+  --bg-secondary: rgb(26, 29, 36);
+  --bg-elevated: rgb(36, 40, 50);
+  --border-default: rgb(44, 49, 60);
+
+  /* TEXT FÄRG */
+  --text-primary: rgb(244, 246, 248);
+  --text-secondary: rgb(156, 163, 175);
+  --text-on-accent: rgb(15, 17, 21);
+
+  /* SKUGA */
+  --shadow-color: rgba(33, 34, 35, 0.2);
+  --shadow-default: var(--shadow-color) 0px 2px 26px 0px;
+
+  /* UPPMÄRKSAM FÄRG & FOKUS */
+  --accent-primary: rgb(245, 158, 11);
+  --accent-hover: rgb(217, 119, 6);
+  --input-focus-bg: rgb(37, 42, 52);
+
+  /* RAM */
+  --focus-border: rgb(255, 162, 0);
+  --focus-contrast: var(--bg-primary);
+
+  /* SEMANTISKA FÄRGER alt + 35 för '#' SYMBOL*/
+  --status-success: rgb(16, 185, 129);
+  --status-success-opacity: rgba(16, 185, 129, 0.15);
+  --status-varning: rgb(251, 146, 60);
+  --status-varning-opacity: rgba(251, 146, 60, 0.15);
+  --status-error: rgb(239, 68, 68);
+  --status-error-opacity: rgba(239, 68, 68, 0.15);
+  --status-info: rgb(56, 189, 248);
+  --status-info-opacity: rgba(56, 189, 248, 0.15);
+
+  /* AVSTÅND (PADDING & MARGIN) */
+  --spacing-none: 0rem;
+  --spacing-xs: 0.4rem;
+  --spacing-sm: 0.8rem;
+  --spacing-md: 1.6rem;
+  --spacing-l: 2.4rem;
+  --spacing-xl: 3.2rem;
+
+  /* Typografi (1rem = 10px) */
+  --h1-clamp: clamp(4rem, 2.5rem + 1.5dvw, 5.6rem);
+  --h2-clamp: clamp(3.2rem, 2.2rem + 1dvw, 3.6rem);
+  --h3-clamp: clamp(2.4rem, 1.9rem + 0.6dvw, 2.8rem);
+  --h4-clamp: clamp(1.8rem, 1.7rem + 0.3dvw, 2rem);
+  --h5-clamp: clamp(1.6rem, 1.5rem + 0.2dvw, 1.8rem);
+  --h6-clamp: clamp(1.4rem, 1.35rem + 0.15dvw, 1.6rem);
+  --p-clamp: clamp(1.6rem, 1.5rem + 0.25dvw, 1.8rem);
+  --figcaption-clamp: clamp(1.4rem, 1.25rem + 0.15dvw, 1.6rem);
+
+  /* FONT WEIGHT FALLBACK */
+  --huvud-typsnitt: Arial, Helvetica, sans-serif;
+
+  /* FONT FAMILY % FONT WEIGHT */
+  --font-family-heading: 'Roboto Slab', var(--huvud-typsnitt);
+  --font-family-text: 'Roboto', var(--huvud-typsnitt);
+}
+
+/* NOLLSTÄLLNING AV WEBBLÄSARENS STANDARDMARGINALER */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: inherit;
+}
+
+html {
+  font-size: 62.5%;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+body {
+  font-size: 1.6rem;
+  line-height: 1.5;
+  font-family: var(--font-family-text);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* TYPSNITT & RUBRIKER */
+h1,
+h2,
+h3,
+strong {
+  font-weight: 700;
+}
+h4,
+h5,
+h6,
+button,
+nav a {
+  font-weight: 600;
+}
+/* HEADING RUBRIK FONT FAMILY */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-family-heading);
+}
+
+/* HEADING STORLEK & HJÖD*/
+h1 {
+  line-height: 1.15;
+  font-size: var(--h1-clamp);
+}
+h2 {
+  line-height: 1.2;
+  font-size: var(--h2-clamp);
+}
+h3 {
+  line-height: 1.25;
+  font-size: var(--h3-clamp);
+}
+h4 {
+  line-height: 1.35;
+  font-size: var(--h4-clamp);
+}
+h5 {
+  line-height: 1.4;
+  font-size: var(--h5-clamp);
+}
+h6 {
+  line-height: 1.45;
+  font-size: var(--h6-clamp);
+}
+p {
+  font-size: var(--p-clamp);
+  line-height: 1.6;
+  max-width: 65ch;
+}
+li {
+  list-style: none;
+}
+a {
+  text-decoration: none;
+  cursor: pointer;
+}
+/*
+OM DET BEHÖVS
+li {
+  font-weight: 400;
+}
+li::marker {
+} 
+span {
+  font-size: var(--spacing-md);
+}
+*/
+/* GRUNDLÄGGANDE FOKUS-STIL FÖR ALLA INTERAKTIVA ELEMENT */
+:focus-visible {
+  /* Skapar en tydlig orange/gul ytterram */
+  outline: 3px solid var(--focus-border);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--shadow-color);
+  border-radius: var(--spacing-xs);
+}
+
+/* SPECIFIK ANPASSNING FÖR FORMULÄRFÄLT (INPUT, SELECT, TEXTAREA) */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus-border);
+  outline-offset: 0px;
+  border-color: var(--focus-contrast);
+  background-color: var(--input-focus-bg);
+}
+
+/* TA BORT STANDARDRAMEN VID VANLIG MUSKLICKNING, MEN BEHÅLL FÖR TANGENTBORD */
+:focus:not(:focus-visible) {
+  outline: none;
+  box-shadow: none;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+  background-color: transparent;
+}
+
+/* LAYOUT FÖR HUVUDINNEHÅLL */
+main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  /* margin-inline: auto; */
+  padding: var(--spacing-sm);
+  padding-inline: clamp(1rem, 4vw, 2rem);
+  box-sizing: border-box;
+  flex: 1;
+}
