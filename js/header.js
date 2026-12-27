@@ -8,7 +8,7 @@ class SiteHeader extends HTMLElement {
      <header class="sidhuvud">
         <div class="logotyp">
           <a href="index.html">
-            <img class="logotyp-bild" src="assets/logo.svg" alt="NordRig studio logotyp" width="254" height="142">
+            <img class="logotyp-bild" src="assets/Logotyp_nordRig.svg" alt="NordRig Studio logotyp" width="254" height="142">
           </a>
         </div>
 
