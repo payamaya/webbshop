@@ -4,16 +4,16 @@ export const sidor = [
   {
     namn: 'Startsida',
     lank: 'index.html',
-    ikon: 'assets/icon/home.svg',
+    ikon: 'assets/icons/hem.svg',
   },
   {
     namn: 'Produkter',
     lank: 'produkter.html',
-    ikon: 'assets/icon/produkter.svg',
+    ikon: 'assets/icons/produkter.svg',
   },
   {
     namn: 'Om Oss',
     lank: 'om-oss.html',
-    ikon: 'assets/icon/om-oss.svg',
+    ikon: 'assets/icons/info.svg',
   },
 ]

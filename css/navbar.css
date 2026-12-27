@@ -86,6 +86,8 @@ site-header {
   flex-direction: column;
   gap: var(--spacing-sm);
   text-align: center;
+  align-items: baseline;
+  /* height: 100dvh; */
 }
 
 .meny-lista a {
@@ -154,7 +156,12 @@ site-header {
 /* ===================================================== */
 
 /* RESPONSIV ANPASSNING (Datorer & Surfplattor) */
+
+/* Dölj IKONER I STÖRRE SKÄRMAR */
 @media (min-width: 768px) {
+  .meny-ikon {
+    display: none;
+  }
   .meny-knapp {
     display: none;
   }
@@ -162,32 +169,12 @@ site-header {
     display: block;
     position: static;
     width: auto;
-    padding: 0;
-    box-shadow: none;
-    transform: translateX(0%);
-  }
-  .navigering {
-    animation: none;
-  }
-  .meny-lista {
-    flex-direction: row;
-    gap: var(--spacing-md);
-  }
-}
-/* Dölj IKONER I STÖRRE SKÄRMAR */
-@media (min-width: 768px) {
-  .meny-ikon {
-    display: none;
-  }
-
-  .navigering {
-    position: static;
-    width: auto;
     background-color: transparent;
     padding: 0;
     box-shadow: none;
     transform: none;
     pointer-events: auto;
+    transform: translateX(0%);
   }
 
   .meny-lista {
